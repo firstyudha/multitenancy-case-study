@@ -151,10 +151,10 @@ sequenceDiagram
   participant C as Catalog (cached)
   participant DB as School's database
   B->>API: GET /api/v1/students
-  API->>C: Which school is "sman1", and where does it live?
+  API->>C: Which school is sman1, and where does it live?
   C-->>API: tenant id, tier, database (shared or a slot)
   API->>API: Token belongs to this school? Within its rate limit?
-  API->>DB: BEGIN; set_config('app.tenant_id', id, true)
+  API->>DB: BEGIN, then set_config('app.tenant_id', id, true)
   API->>DB: SELECT ... (RLS keeps only this school's rows)
   API->>DB: COMMIT (the tenant setting disappears)
   API-->>B: 200 with this school's students only
