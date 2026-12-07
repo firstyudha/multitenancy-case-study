@@ -1,0 +1,1210 @@
+{
+  "invocation": {
+    "schemaVersion": 1,
+    "runId": "2026-12-07T10-40-05Z",
+    "pilot": false,
+    "startedAt": "2026-12-07T10:40:05.113Z",
+    "finishedAt": "2026-12-07T11:46:52.426Z",
+    "config": {
+      "victim": {
+        "slug": "smp-harapan",
+        "arrivalPerSecond": 10,
+        "preAllocatedVUs": 20,
+        "maxVUs": 300
+      },
+      "noisy": {
+        "slug": "sma-bintang",
+        "arrivalPerMinute": 35,
+        "preAllocatedVUs": 10,
+        "maxVUs": 100
+      },
+      "warmupSeconds": 90,
+      "measureSeconds": 180,
+      "requestTimeoutSeconds": 60,
+      "gracefulStopSeconds": 65,
+      "rounds": 3,
+      "limits": {
+        "victimPerMinute": 1200,
+        "noisyPerMinute": 17
+      },
+      "promotionSlot": "slot-2",
+      "probe": {
+        "discarded": 3,
+        "measured": 10
+      },
+      "sampleIntervalSeconds": 5,
+      "settleTimeoutSeconds": 600,
+      "promotionTimeoutSeconds": 900,
+      "calibration": {
+        "probeMedianMs": 1368.8868,
+        "runId": "2026-12-05T12-02-04Z",
+        "targetUtilization": 0.8,
+        "note": "shared-db probe of the pilot. Slot-2 probe 1614 ms (shared-db 1409 ms) before and 1325 ms (shared-db 1369 ms) after seeded ids followed generation order: promotion copies rows in id order."
+      },
+      "api": {
+        "statementTimeoutMs": 15000,
+        "tenantCacheTtlMs": 30000,
+        "poolMax": 10
+      },
+      "methodChanges": []
+    },
+    "environment": {
+      "host": {
+        "cpuModel": "AMD Ryzen 5 7520U with Radeon Graphics",
+        "logicalCores": 8,
+        "memoryBytes": 16407719936,
+        "os": "Windows_NT win32 x64"
+      },
+      "docker": {
+        "serverVersion": "29.10.1",
+        "operatingSystem": "Docker Desktop",
+        "kernelVersion": "6.6.87.2-microsoft-standard-WSL2",
+        "cpus": 8,
+        "memoryBytes": 7944241152
+      },
+      "containers": {
+        "api-loadtest": {
+          "image": "school-saas-loadtest-api-loadtest",
+          "cpus": 2,
+          "memoryBytes": 536870912
+        },
+        "shared-db": {
+          "image": "postgres:18.7-alpine",
+          "cpus": 1,
+          "memoryBytes": 536870912
+        },
+        "catalog-db": {
+          "image": "postgres:18.7-alpine",
+          "cpus": 1,
+          "memoryBytes": 536870912
+        },
+        "dedicated-slot-1": {
+          "image": "postgres:18.7-alpine",
+          "cpus": 1,
+          "memoryBytes": 536870912
+        },
+        "dedicated-slot-2": {
+          "image": "postgres:18.7-alpine",
+          "cpus": 1,
+          "memoryBytes": 536870912
+        },
+        "k6": {
+          "image": "school-saas-loadtest-k6",
+          "cpus": 1,
+          "memoryBytes": 536870912
+        }
+      },
+      "versions": {
+        "bun": "1.4.5",
+        "k6": "2.4.0",
+        "postgres": "18.7"
+      },
+      "git": {
+        "commit": "1d4e9e4d2a87c44b00a775b07a6baf1dd0a043f5",
+        "dirty": false
+      },
+      "builders": [
+        "buildx_buildkit_default"
+      ]
+    },
+    "rounds": [
+      {
+        "round": 1,
+        "probes": [
+          {
+            "on": "shared",
+            "medianMs": 1298.017899999999,
+            "p95Ms": 1365.0973649999955,
+            "samplesMs": [
+              1297.4495999999926,
+              1099.9964999999938,
+              1304.877999999997,
+              1313.3607000000047,
+              1313.7062999999907,
+              1176.848800000007,
+              1407.1445999999996,
+              1278.3594000000012,
+              1157.7707000000082,
+              1298.5862000000052
+            ]
+          },
+          {
+            "on": "slot-2",
+            "medianMs": 1254.879649999959,
+            "p95Ms": 1411.0178300000262,
+            "samplesMs": [
+              1236.3898000000045,
+              1360.6212999999989,
+              1255.6343999999808,
+              1371.1832000000868,
+              1443.6097999999765,
+              1131.5450999999885,
+              1254.124899999937,
+              1161.6560999999056,
+              1299.6291999998502,
+              1094.7410999999847
+            ]
+          }
+        ],
+        "promotion": {
+          "readOnlySeconds": 40.213872699999946
+        },
+        "settles": [
+          {
+            "service": "shared-db",
+            "waitedSeconds": 5.338
+          },
+          {
+            "service": "dedicated-slot-2",
+            "waitedSeconds": 5.222
+          },
+          {
+            "service": "shared-db",
+            "waitedSeconds": 5.197
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "probes": [
+          {
+            "on": "shared",
+            "medianMs": 1388.1499499999918,
+            "p95Ms": 1601.3459950000163,
+            "samplesMs": [
+              1206.030799999833,
+              1376.1839000000618,
+              1202.1444999999367,
+              1586.4020000000019,
+              1480.1324000000022,
+              1337.6779000000097,
+              1422.252199999988,
+              1355.7094999998808,
+              1613.5729000000283,
+              1400.1159999999218
+            ]
+          },
+          {
+            "on": "slot-2",
+            "medianMs": 1279.5393499999773,
+            "p95Ms": 1444.9610300000056,
+            "samplesMs": [
+              1279.4553999998607,
+              1141.097800000105,
+              1381.9813000001013,
+              1191.7420000000857,
+              1326.5446999999695,
+              1279.6233000000939,
+              1496.4898999999277,
+              1131.0142999999225,
+              1287.9224999998696,
+              1124.3726999997161
+            ]
+          }
+        ],
+        "promotion": {
+          "readOnlySeconds": 40.21396970000025
+        },
+        "settles": [
+          {
+            "service": "shared-db",
+            "waitedSeconds": 5.276
+          },
+          {
+            "service": "dedicated-slot-2",
+            "waitedSeconds": 5.214
+          },
+          {
+            "service": "shared-db",
+            "waitedSeconds": 5.226
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "probes": [
+          {
+            "on": "shared",
+            "medianMs": 1315.7293500001542,
+            "p95Ms": 1407.0833800000605,
+            "samplesMs": [
+              1325.447200000286,
+              1266.472200000193,
+              1306.0115000000224,
+              1192.6389999999665,
+              1327.096900000237,
+              1410.345699999947,
+              1403.096100000199,
+              1189.193900000304,
+              1367.9397000004537,
+              1105.2966000000015
+            ]
+          },
+          {
+            "on": "slot-2",
+            "medianMs": 1235.284400000004,
+            "p95Ms": 1453.6034499998668,
+            "samplesMs": [
+              1071.62369999988,
+              1012.5265999999829,
+              1286.2784999995492,
+              1416.7584000001661,
+              1140.8214999996126,
+              1483.7493999996223,
+              1186.374199999962,
+              1242.6708999997936,
+              1239.031799999997,
+              1231.5370000000112
+            ]
+          }
+        ],
+        "promotion": {
+          "readOnlySeconds": 40.22101619999995
+        },
+        "settles": [
+          {
+            "service": "shared-db",
+            "waitedSeconds": 7.841
+          },
+          {
+            "service": "dedicated-slot-2",
+            "waitedSeconds": 5.261
+          },
+          {
+            "service": "shared-db",
+            "waitedSeconds": 7.873
+          }
+        ]
+      }
+    ]
+  },
+  "runs": [
+    {
+      "schemaVersion": 1,
+      "runId": "2026-12-07T10-40-05Z",
+      "pilot": false,
+      "round": 1,
+      "scenario": {
+        "id": 1,
+        "name": "Baseline",
+        "rateLimitEnabled": false,
+        "noisyOn": null,
+        "limits": null
+      },
+      "startedAt": "2026-12-07T10:42:03.575Z",
+      "finishedAt": "2026-12-07T10:46:39.084Z",
+      "victim": {
+        "requests": 1801,
+        "perSecond": 10.005555555555556,
+        "medianMs": 5.696527,
+        "p95Ms": 9.773664,
+        "ok": 1,
+        "rateLimited": 0,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "noisy": null,
+      "resources": {
+        "samples": 37,
+        "cpu": {
+          "k6": {
+            "meanPercent": 3.6169444444444445,
+            "maxPercent": 5.26
+          },
+          "api-loadtest": {
+            "meanPercent": 7.507027027027027,
+            "maxPercent": 19.13
+          },
+          "shared-db": {
+            "meanPercent": 10.679189189189191,
+            "maxPercent": 24.92
+          },
+          "catalog-db": {
+            "meanPercent": 5.8416216216216235,
+            "maxPercent": 14.66
+          },
+          "dedicated-slot-1": {
+            "meanPercent": 4.902432432432432,
+            "maxPercent": 13.68
+          },
+          "dedicated-slot-2": {
+            "meanPercent": 6.662702702702703,
+            "maxPercent": 21.54
+          }
+        },
+        "db": {
+          "shared-db": {
+            "activeMean": 0.02702702702702703,
+            "activeMax": 1,
+            "autovacuumSeen": false
+          },
+          "dedicated-slot-2": {
+            "activeMean": 0,
+            "activeMax": 0,
+            "autovacuumSeen": false
+          }
+        }
+      },
+      "warnings": []
+    },
+    {
+      "schemaVersion": 1,
+      "runId": "2026-12-07T10-40-05Z",
+      "pilot": false,
+      "round": 1,
+      "scenario": {
+        "id": 2,
+        "name": "Noisy neighbor",
+        "rateLimitEnabled": false,
+        "noisyOn": "shared",
+        "limits": null
+      },
+      "startedAt": "2026-12-07T10:46:48.036Z",
+      "finishedAt": "2026-12-07T10:51:24.033Z",
+      "victim": {
+        "requests": 1801,
+        "perSecond": 10.005555555555556,
+        "medianMs": 6.206225,
+        "p95Ms": 55.087319,
+        "ok": 1,
+        "rateLimited": 0,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "noisy": {
+        "requests": 106,
+        "perSecond": 0.5888888888888889,
+        "medianMs": 1017.0644064999999,
+        "p95Ms": 1320.06726325,
+        "ok": 1,
+        "rateLimited": 0,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "resources": {
+        "samples": 37,
+        "cpu": {
+          "k6": {
+            "meanPercent": 3.6722222222222234,
+            "maxPercent": 5.54
+          },
+          "api-loadtest": {
+            "meanPercent": 10.611891891891894,
+            "maxPercent": 19.14
+          },
+          "shared-db": {
+            "meanPercent": 67.30810810810813,
+            "maxPercent": 105.18
+          },
+          "catalog-db": {
+            "meanPercent": 4.192972972972973,
+            "maxPercent": 14.28
+          },
+          "dedicated-slot-1": {
+            "meanPercent": 4.502972972972973,
+            "maxPercent": 15.42
+          },
+          "dedicated-slot-2": {
+            "meanPercent": 6.319729729729729,
+            "maxPercent": 18.91
+          }
+        },
+        "db": {
+          "shared-db": {
+            "activeMean": 0.6486486486486487,
+            "activeMax": 2,
+            "autovacuumSeen": false
+          },
+          "dedicated-slot-2": {
+            "activeMean": 0,
+            "activeMax": 0,
+            "autovacuumSeen": false
+          }
+        }
+      },
+      "warnings": []
+    },
+    {
+      "schemaVersion": 1,
+      "runId": "2026-12-07T10-40-05Z",
+      "pilot": false,
+      "round": 1,
+      "scenario": {
+        "id": 3,
+        "name": "Fix 1: rate limiting",
+        "rateLimitEnabled": true,
+        "noisyOn": "shared",
+        "limits": {
+          "victimPerMinute": 1200,
+          "noisyPerMinute": 17
+        }
+      },
+      "startedAt": "2026-12-07T10:51:32.953Z",
+      "finishedAt": "2026-12-07T10:56:07.107Z",
+      "victim": {
+        "requests": 1801,
+        "perSecond": 10.005555555555556,
+        "medianMs": 5.912174,
+        "p95Ms": 25.029194,
+        "ok": 1,
+        "rateLimited": 0,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "noisy": {
+        "requests": 106,
+        "perSecond": 0.5888888888888889,
+        "medianMs": 1007.475026,
+        "p95Ms": 1428.472351,
+        "ok": 0.4811320754716981,
+        "rateLimited": 0.5188679245283019,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "resources": {
+        "samples": 36,
+        "cpu": {
+          "k6": {
+            "meanPercent": 3.5605555555555557,
+            "maxPercent": 7.13
+          },
+          "api-loadtest": {
+            "meanPercent": 8.996111111111112,
+            "maxPercent": 15.92
+          },
+          "shared-db": {
+            "meanPercent": 43.046944444444435,
+            "maxPercent": 102.02
+          },
+          "catalog-db": {
+            "meanPercent": 6.048333333333334,
+            "maxPercent": 13.17
+          },
+          "dedicated-slot-1": {
+            "meanPercent": 5.135000000000002,
+            "maxPercent": 14.81
+          },
+          "dedicated-slot-2": {
+            "meanPercent": 9.291944444444447,
+            "maxPercent": 21.35
+          }
+        },
+        "db": {
+          "shared-db": {
+            "activeMean": 0.25,
+            "activeMax": 1,
+            "autovacuumSeen": false
+          },
+          "dedicated-slot-2": {
+            "activeMean": 0,
+            "activeMax": 0,
+            "autovacuumSeen": false
+          }
+        }
+      },
+      "warnings": []
+    },
+    {
+      "schemaVersion": 1,
+      "runId": "2026-12-07T10-40-05Z",
+      "pilot": false,
+      "round": 1,
+      "scenario": {
+        "id": 4,
+        "name": "Fix 2: dedicated",
+        "rateLimitEnabled": false,
+        "noisyOn": "slot-2",
+        "limits": null
+      },
+      "startedAt": "2026-12-07T10:57:42.143Z",
+      "finishedAt": "2026-12-07T11:02:17.683Z",
+      "victim": {
+        "requests": 1801,
+        "perSecond": 10.005555555555556,
+        "medianMs": 5.910827,
+        "p95Ms": 11.68634,
+        "ok": 1,
+        "rateLimited": 0,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "noisy": {
+        "requests": 106,
+        "perSecond": 0.5888888888888889,
+        "medianMs": 1335.6734000000001,
+        "p95Ms": 2509.307202,
+        "ok": 1,
+        "rateLimited": 0,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "resources": {
+        "samples": 36,
+        "cpu": {
+          "k6": {
+            "meanPercent": 3.6011111111111114,
+            "maxPercent": 5.78
+          },
+          "api-loadtest": {
+            "meanPercent": 9.920555555555557,
+            "maxPercent": 18.27
+          },
+          "shared-db": {
+            "meanPercent": 8.622499999999999,
+            "maxPercent": 25.41
+          },
+          "catalog-db": {
+            "meanPercent": 3.613888888888889,
+            "maxPercent": 9.93
+          },
+          "dedicated-slot-1": {
+            "meanPercent": 5.416944444444445,
+            "maxPercent": 11.67
+          },
+          "dedicated-slot-2": {
+            "meanPercent": 89.1775,
+            "maxPercent": 107.05
+          }
+        },
+        "db": {
+          "shared-db": {
+            "activeMean": 0,
+            "activeMax": 0,
+            "autovacuumSeen": false
+          },
+          "dedicated-slot-2": {
+            "activeMean": 0.9166666666666666,
+            "activeMax": 2,
+            "autovacuumSeen": false
+          }
+        }
+      },
+      "warnings": []
+    },
+    {
+      "schemaVersion": 1,
+      "runId": "2026-12-07T10-40-05Z",
+      "pilot": false,
+      "round": 2,
+      "scenario": {
+        "id": 1,
+        "name": "Baseline",
+        "rateLimitEnabled": false,
+        "noisyOn": null,
+        "limits": null
+      },
+      "startedAt": "2026-12-07T11:04:15.681Z",
+      "finishedAt": "2026-12-07T11:08:49.965Z",
+      "victim": {
+        "requests": 1801,
+        "perSecond": 10.005555555555556,
+        "medianMs": 5.513955,
+        "p95Ms": 9.792136,
+        "ok": 1,
+        "rateLimited": 0,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "noisy": null,
+      "resources": {
+        "samples": 36,
+        "cpu": {
+          "k6": {
+            "meanPercent": 4.220000000000001,
+            "maxPercent": 6.14
+          },
+          "api-loadtest": {
+            "meanPercent": 6.663611111111113,
+            "maxPercent": 16.18
+          },
+          "dedicated-slot-1": {
+            "meanPercent": 6.015277777777778,
+            "maxPercent": 13.58
+          },
+          "dedicated-slot-2": {
+            "meanPercent": 6.168333333333333,
+            "maxPercent": 22
+          },
+          "catalog-db": {
+            "meanPercent": 5.716111111111111,
+            "maxPercent": 12.48
+          },
+          "shared-db": {
+            "meanPercent": 7.6594444444444445,
+            "maxPercent": 14.71
+          }
+        },
+        "db": {
+          "shared-db": {
+            "activeMean": 0,
+            "activeMax": 0,
+            "autovacuumSeen": false
+          },
+          "dedicated-slot-2": {
+            "activeMean": 0,
+            "activeMax": 0,
+            "autovacuumSeen": false
+          }
+        }
+      },
+      "warnings": []
+    },
+    {
+      "schemaVersion": 1,
+      "runId": "2026-12-07T10-40-05Z",
+      "pilot": false,
+      "round": 2,
+      "scenario": {
+        "id": 2,
+        "name": "Noisy neighbor",
+        "rateLimitEnabled": false,
+        "noisyOn": "shared",
+        "limits": null
+      },
+      "startedAt": "2026-12-07T11:08:59.372Z",
+      "finishedAt": "2026-12-07T11:13:33.979Z",
+      "victim": {
+        "requests": 1801,
+        "perSecond": 10.005555555555556,
+        "medianMs": 6.314026,
+        "p95Ms": 30.905491,
+        "ok": 1,
+        "rateLimited": 0,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "noisy": {
+        "requests": 106,
+        "perSecond": 0.5888888888888889,
+        "medianMs": 1008.4684405,
+        "p95Ms": 1399.9262815,
+        "ok": 1,
+        "rateLimited": 0,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "resources": {
+        "samples": 36,
+        "cpu": {
+          "k6": {
+            "meanPercent": 3.750000000000001,
+            "maxPercent": 6.02
+          },
+          "api-loadtest": {
+            "meanPercent": 10.76638888888889,
+            "maxPercent": 24.03
+          },
+          "dedicated-slot-1": {
+            "meanPercent": 5.088333333333334,
+            "maxPercent": 12.81
+          },
+          "dedicated-slot-2": {
+            "meanPercent": 7.774444444444445,
+            "maxPercent": 24.49
+          },
+          "catalog-db": {
+            "meanPercent": 4.518611111111111,
+            "maxPercent": 16.5
+          },
+          "shared-db": {
+            "meanPercent": 66.42972222222221,
+            "maxPercent": 101.92
+          }
+        },
+        "db": {
+          "shared-db": {
+            "activeMean": 0.6666666666666666,
+            "activeMax": 1,
+            "autovacuumSeen": false
+          },
+          "dedicated-slot-2": {
+            "activeMean": 0,
+            "activeMax": 0,
+            "autovacuumSeen": false
+          }
+        }
+      },
+      "warnings": []
+    },
+    {
+      "schemaVersion": 1,
+      "runId": "2026-12-07T10-40-05Z",
+      "pilot": false,
+      "round": 2,
+      "scenario": {
+        "id": 3,
+        "name": "Fix 1: rate limiting",
+        "rateLimitEnabled": true,
+        "noisyOn": "shared",
+        "limits": {
+          "victimPerMinute": 1200,
+          "noisyPerMinute": 17
+        }
+      },
+      "startedAt": "2026-12-07T11:13:42.924Z",
+      "finishedAt": "2026-12-07T11:18:18.700Z",
+      "victim": {
+        "requests": 1801,
+        "perSecond": 10.005555555555556,
+        "medianMs": 5.978734,
+        "p95Ms": 25.160633,
+        "ok": 1,
+        "rateLimited": 0,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "noisy": {
+        "requests": 106,
+        "perSecond": 0.5888888888888889,
+        "medianMs": 1024.317704,
+        "p95Ms": 1307.0762585,
+        "ok": 0.4811320754716981,
+        "rateLimited": 0.5188679245283019,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "resources": {
+        "samples": 37,
+        "cpu": {
+          "k6": {
+            "meanPercent": 4.319722222222222,
+            "maxPercent": 6.38
+          },
+          "api-loadtest": {
+            "meanPercent": 9.143243243243244,
+            "maxPercent": 18.41
+          },
+          "dedicated-slot-1": {
+            "meanPercent": 5.37162162162162,
+            "maxPercent": 11.52
+          },
+          "dedicated-slot-2": {
+            "meanPercent": 9.235405405405405,
+            "maxPercent": 22.2
+          },
+          "catalog-db": {
+            "meanPercent": 5.795405405405403,
+            "maxPercent": 14.55
+          },
+          "shared-db": {
+            "meanPercent": 38.34378378378377,
+            "maxPercent": 82.56
+          }
+        },
+        "db": {
+          "shared-db": {
+            "activeMean": 0.2972972972972973,
+            "activeMax": 2,
+            "autovacuumSeen": false
+          },
+          "dedicated-slot-2": {
+            "activeMean": 0,
+            "activeMax": 0,
+            "autovacuumSeen": false
+          }
+        }
+      },
+      "warnings": []
+    },
+    {
+      "schemaVersion": 1,
+      "runId": "2026-12-07T10-40-05Z",
+      "pilot": false,
+      "round": 2,
+      "scenario": {
+        "id": 4,
+        "name": "Fix 2: dedicated",
+        "rateLimitEnabled": false,
+        "noisyOn": "slot-2",
+        "limits": null
+      },
+      "startedAt": "2026-12-07T11:19:52.566Z",
+      "finishedAt": "2026-12-07T11:24:28.136Z",
+      "victim": {
+        "requests": 1801,
+        "perSecond": 10.005555555555556,
+        "medianMs": 5.521957,
+        "p95Ms": 10.570216,
+        "ok": 1,
+        "rateLimited": 0,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "noisy": {
+        "requests": 106,
+        "perSecond": 0.5888888888888889,
+        "medianMs": 1276.9954525,
+        "p95Ms": 1611.54271825,
+        "ok": 1,
+        "rateLimited": 0,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "resources": {
+        "samples": 37,
+        "cpu": {
+          "k6": {
+            "meanPercent": 3.893611111111111,
+            "maxPercent": 8.64
+          },
+          "api-loadtest": {
+            "meanPercent": 8.91108108108108,
+            "maxPercent": 17.61
+          },
+          "dedicated-slot-1": {
+            "meanPercent": 4.797027027027028,
+            "maxPercent": 11.14
+          },
+          "dedicated-slot-2": {
+            "meanPercent": 83.32513513513516,
+            "maxPercent": 102.55
+          },
+          "catalog-db": {
+            "meanPercent": 5.6243243243243235,
+            "maxPercent": 13.32
+          },
+          "shared-db": {
+            "meanPercent": 7.131081081081079,
+            "maxPercent": 21.64
+          }
+        },
+        "db": {
+          "shared-db": {
+            "activeMean": 0.02702702702702703,
+            "activeMax": 1,
+            "autovacuumSeen": false
+          },
+          "dedicated-slot-2": {
+            "activeMean": 0.8108108108108109,
+            "activeMax": 2,
+            "autovacuumSeen": false
+          }
+        }
+      },
+      "warnings": []
+    },
+    {
+      "schemaVersion": 1,
+      "runId": "2026-12-07T10-40-05Z",
+      "pilot": false,
+      "round": 3,
+      "scenario": {
+        "id": 1,
+        "name": "Baseline",
+        "rateLimitEnabled": false,
+        "noisyOn": null,
+        "limits": null
+      },
+      "startedAt": "2026-12-07T11:26:32.075Z",
+      "finishedAt": "2026-12-07T11:31:05.906Z",
+      "victim": {
+        "requests": 1801,
+        "perSecond": 10.005555555555556,
+        "medianMs": 5.994455,
+        "p95Ms": 10.594871,
+        "ok": 1,
+        "rateLimited": 0,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "noisy": null,
+      "resources": {
+        "samples": 36,
+        "cpu": {
+          "k6": {
+            "meanPercent": 3.5175,
+            "maxPercent": 5.12
+          },
+          "api-loadtest": {
+            "meanPercent": 7.196944444444444,
+            "maxPercent": 16.87
+          },
+          "dedicated-slot-1": {
+            "meanPercent": 5.970833333333335,
+            "maxPercent": 11.8
+          },
+          "dedicated-slot-2": {
+            "meanPercent": 7.009444444444445,
+            "maxPercent": 24.17
+          },
+          "catalog-db": {
+            "meanPercent": 5.073055555555555,
+            "maxPercent": 13.82
+          },
+          "shared-db": {
+            "meanPercent": 8.745555555555555,
+            "maxPercent": 26.85
+          }
+        },
+        "db": {
+          "shared-db": {
+            "activeMean": 0.05555555555555555,
+            "activeMax": 1,
+            "autovacuumSeen": false
+          },
+          "dedicated-slot-2": {
+            "activeMean": 0,
+            "activeMax": 0,
+            "autovacuumSeen": false
+          }
+        }
+      },
+      "warnings": []
+    },
+    {
+      "schemaVersion": 1,
+      "runId": "2026-12-07T10-40-05Z",
+      "pilot": false,
+      "round": 3,
+      "scenario": {
+        "id": 2,
+        "name": "Noisy neighbor",
+        "rateLimitEnabled": false,
+        "noisyOn": "shared",
+        "limits": null
+      },
+      "startedAt": "2026-12-07T11:31:15.277Z",
+      "finishedAt": "2026-12-07T11:35:51.030Z",
+      "victim": {
+        "requests": 1801,
+        "perSecond": 10.005555555555556,
+        "medianMs": 5.852004,
+        "p95Ms": 11.16269,
+        "ok": 1,
+        "rateLimited": 0,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "noisy": {
+        "requests": 106,
+        "perSecond": 0.5888888888888889,
+        "medianMs": 1005.8334315,
+        "p95Ms": 1450.5801185,
+        "ok": 1,
+        "rateLimited": 0,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "resources": {
+        "samples": 37,
+        "cpu": {
+          "k6": {
+            "meanPercent": 3.5916666666666663,
+            "maxPercent": 5.81
+          },
+          "api-loadtest": {
+            "meanPercent": 8.759189189189192,
+            "maxPercent": 17.67
+          },
+          "dedicated-slot-1": {
+            "meanPercent": 5.546216216216216,
+            "maxPercent": 12.93
+          },
+          "dedicated-slot-2": {
+            "meanPercent": 6.374324324324325,
+            "maxPercent": 21.32
+          },
+          "catalog-db": {
+            "meanPercent": 4.812702702702703,
+            "maxPercent": 11.18
+          },
+          "shared-db": {
+            "meanPercent": 63.885675675675664,
+            "maxPercent": 100.77
+          }
+        },
+        "db": {
+          "shared-db": {
+            "activeMean": 0.7027027027027027,
+            "activeMax": 2,
+            "autovacuumSeen": false
+          },
+          "dedicated-slot-2": {
+            "activeMean": 0,
+            "activeMax": 0,
+            "autovacuumSeen": false
+          }
+        }
+      },
+      "warnings": []
+    },
+    {
+      "schemaVersion": 1,
+      "runId": "2026-12-07T10-40-05Z",
+      "pilot": false,
+      "round": 3,
+      "scenario": {
+        "id": 3,
+        "name": "Fix 1: rate limiting",
+        "rateLimitEnabled": true,
+        "noisyOn": "shared",
+        "limits": {
+          "victimPerMinute": 1200,
+          "noisyPerMinute": 17
+        }
+      },
+      "startedAt": "2026-12-07T11:36:00.556Z",
+      "finishedAt": "2026-12-07T11:40:34.719Z",
+      "victim": {
+        "requests": 1800,
+        "perSecond": 10,
+        "medianMs": 5.77075,
+        "p95Ms": 12.296692399999994,
+        "ok": 1,
+        "rateLimited": 0,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "noisy": {
+        "requests": 105,
+        "perSecond": 0.5833333333333334,
+        "medianMs": 994.965582,
+        "p95Ms": 1480.033151,
+        "ok": 0.4857142857142857,
+        "rateLimited": 0.5142857142857142,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "resources": {
+        "samples": 36,
+        "cpu": {
+          "k6": {
+            "meanPercent": 3.7650000000000006,
+            "maxPercent": 5.4
+          },
+          "api-loadtest": {
+            "meanPercent": 8.124166666666667,
+            "maxPercent": 14.66
+          },
+          "dedicated-slot-1": {
+            "meanPercent": 4.435833333333332,
+            "maxPercent": 10.28
+          },
+          "dedicated-slot-2": {
+            "meanPercent": 7.801388888888886,
+            "maxPercent": 22.13
+          },
+          "catalog-db": {
+            "meanPercent": 5.358055555555556,
+            "maxPercent": 11.28
+          },
+          "shared-db": {
+            "meanPercent": 35.95861111111111,
+            "maxPercent": 100.45
+          }
+        },
+        "db": {
+          "shared-db": {
+            "activeMean": 0.2777777777777778,
+            "activeMax": 1,
+            "autovacuumSeen": false
+          },
+          "dedicated-slot-2": {
+            "activeMean": 0,
+            "activeMax": 0,
+            "autovacuumSeen": false
+          }
+        }
+      },
+      "warnings": []
+    },
+    {
+      "schemaVersion": 1,
+      "runId": "2026-12-07T10-40-05Z",
+      "pilot": false,
+      "round": 3,
+      "scenario": {
+        "id": 4,
+        "name": "Fix 2: dedicated",
+        "rateLimitEnabled": false,
+        "noisyOn": "slot-2",
+        "limits": null
+      },
+      "startedAt": "2026-12-07T11:42:12.922Z",
+      "finishedAt": "2026-12-07T11:46:49.201Z",
+      "victim": {
+        "requests": 1800,
+        "perSecond": 10,
+        "medianMs": 5.578762,
+        "p95Ms": 11.411176999999999,
+        "ok": 1,
+        "rateLimited": 0,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "noisy": {
+        "requests": 106,
+        "perSecond": 0.5888888888888889,
+        "medianMs": 1346.5349885,
+        "p95Ms": 3534.901042,
+        "ok": 1,
+        "rateLimited": 0,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "resources": {
+        "samples": 37,
+        "cpu": {
+          "k6": {
+            "meanPercent": 3.166216216216216,
+            "maxPercent": 5.43
+          },
+          "api-loadtest": {
+            "meanPercent": 9.47810810810811,
+            "maxPercent": 18.19
+          },
+          "dedicated-slot-1": {
+            "meanPercent": 5.221081081081081,
+            "maxPercent": 12.4
+          },
+          "dedicated-slot-2": {
+            "meanPercent": 87.75567567567565,
+            "maxPercent": 107.72
+          },
+          "catalog-db": {
+            "meanPercent": 6.103513513513513,
+            "maxPercent": 23.59
+          },
+          "shared-db": {
+            "meanPercent": 12.441081081081084,
+            "maxPercent": 23.81
+          }
+        },
+        "db": {
+          "shared-db": {
+            "activeMean": 0,
+            "activeMax": 0,
+            "autovacuumSeen": false
+          },
+          "dedicated-slot-2": {
+            "activeMean": 0.918918918918919,
+            "activeMax": 2,
+            "autovacuumSeen": false
+          }
+        }
+      },
+      "warnings": []
+    }
+  ]
+}

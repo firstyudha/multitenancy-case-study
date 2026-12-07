@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 447" width="100%" style="max-width:560px" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-labelledby="chart-title chart-desc">
+<title id="chart-title">Victim school latency (smp-harapan), median of 3 runs</title>
+<desc id="chart-desc">Grouped bar chart over four scenarios, in milliseconds. 1 Baseline: median 5.7 ms, p95 9.8 ms (runs 5.5 to 6.0 ms and 9.8 to 11 ms); 2 Noisy neighbor: median 6.2 ms, p95 31 ms (runs 5.9 to 6.3 ms and 11 to 55 ms); 3 Fix 1: rate limiting: median 5.9 ms, p95 25 ms (runs 5.8 to 6.0 ms and 12 to 25 ms); 4 Fix 2: dedicated: median 5.6 ms, p95 11 ms (runs 5.5 to 5.9 ms and 11 to 12 ms). Whiskers run from the lowest to the highest of the runs. AMD Ryzen 5 7520U with Radeon Graphics, 8 logical cores, 15.3 GiB RAM; Docker Desktop VM 8 CPUs, 7.4 GiB; run 2026-12-07T10-40-05Z. Another full run was published: 2026-12-07T13-01-48Z.</desc>
+<rect class="background" width="560" height="447" fill="#ffffff"/>
+<text x="16" y="26" font-size="16" font-weight="700" fill="#191919">Victim school latency (smp-harapan), median of 3 runs</text>
+<text x="16" y="43" font-size="12" fill="#666666">AMD Ryzen 5 7520U with Radeon Graphics, 8 logical cores, 15.3 GiB RAM; Docker</text>
+<text x="16" y="60" font-size="12" fill="#666666">Desktop VM 8 CPUs, 7.4 GiB; run 2026-12-07T10-40-05Z. Another full run was</text>
+<text x="16" y="77" font-size="12" fill="#666666">published: 2026-12-07T13-01-48Z.</text>
+<rect x="16" y="91" width="12" height="12" rx="2" fill="#257de0"/>
+<text x="34" y="101" font-size="12" fill="#191919">Median</text>
+<rect x="94" y="91" width="12" height="12" rx="2" fill="#f47230"/>
+<text x="112" y="101" font-size="12" fill="#191919">p95</text>
+<line x1="152" y1="91" x2="152" y2="103" stroke="#191919" stroke-width="1.5"/>
+<line x1="148" y1="91" x2="156" y2="91" stroke="#191919" stroke-width="1.5"/>
+<line x1="148" y1="103" x2="156" y2="103" stroke="#191919" stroke-width="1.5"/>
+<text x="162" y="101" font-size="12" fill="#191919">Lowest to highest of the runs</text>
+<rect id="plot-area" x="56" y="135" width="488" height="250" fill="none"/>
+<text class="y-label" x="48" y="389" font-size="12" text-anchor="end" fill="#666666">0</text>
+<line x1="56" y1="301.67" x2="544" y2="301.67" stroke="#e6e6e6" stroke-width="1"/>
+<text class="y-label" x="48" y="305.67" font-size="12" text-anchor="end" fill="#666666">20</text>
+<line x1="56" y1="218.33" x2="544" y2="218.33" stroke="#e6e6e6" stroke-width="1"/>
+<text class="y-label" x="48" y="222.33" font-size="12" text-anchor="end" fill="#666666">40</text>
+<line x1="56" y1="135" x2="544" y2="135" stroke="#e6e6e6" stroke-width="1"/>
+<text class="y-label" x="48" y="139" font-size="12" text-anchor="end" fill="#666666">60</text>
+<line x1="56" y1="385" x2="544" y2="385" stroke="#8c8c8c" stroke-width="1"/>
+<text x="16" y="260" font-size="12" text-anchor="middle" fill="#666666" transform="rotate(-90 16 260)">Latency (ms)</text>
+<path class="bar median" d="M72 385V365.26Q72 361.26 76 361.26H112Q116 361.26 116 365.26V385Z" fill="#257de0"><title>1 Baseline, median: 5.7 ms (runs 5.5 to 6.0 ms)</title></path>
+<line x1="94" y1="362.03" x2="94" y2="360.02" stroke="#ffffff" stroke-width="4"/>
+<line class="whisker" x1="94" y1="362.03" x2="94" y2="360.02" stroke="#191919" stroke-width="1.5"/>
+<line x1="89" y1="360.02" x2="99" y2="360.02" stroke="#191919" stroke-width="1.5"/>
+<line x1="89" y1="362.03" x2="99" y2="362.03" stroke="#191919" stroke-width="1.5"/>
+<text class="value-label" x="94" y="354.02" font-size="12" font-weight="600" text-anchor="middle" fill="#191919">5.7</text>
+<path class="bar p95" d="M118 385V348.2Q118 344.2 122 344.2H158Q162 344.2 162 348.2V385Z" fill="#f47230"><title>1 Baseline, p95: 9.8 ms (runs 9.8 to 11 ms)</title></path>
+<line x1="140" y1="344.28" x2="140" y2="340.85" stroke="#ffffff" stroke-width="4"/>
+<line class="whisker" x1="140" y1="344.28" x2="140" y2="340.85" stroke="#191919" stroke-width="1.5"/>
+<line x1="135" y1="340.85" x2="145" y2="340.85" stroke="#191919" stroke-width="1.5"/>
+<line x1="135" y1="344.28" x2="145" y2="344.28" stroke="#191919" stroke-width="1.5"/>
+<text class="value-label" x="140" y="334.85" font-size="12" font-weight="600" text-anchor="middle" fill="#191919">9.8</text>
+<text x="117" y="405" font-size="13" text-anchor="middle" fill="#191919">1 Baseline</text>
+<path class="bar median" d="M194 385V363.14Q194 359.14 198 359.14H234Q238 359.14 238 363.14V385Z" fill="#257de0"><title>2 Noisy neighbor, median: 6.2 ms (runs 5.9 to 6.3 ms)</title></path>
+<line x1="216" y1="360.62" x2="216" y2="358.69" stroke="#ffffff" stroke-width="4"/>
+<line class="whisker" x1="216" y1="360.62" x2="216" y2="358.69" stroke="#191919" stroke-width="1.5"/>
+<line x1="211" y1="358.69" x2="221" y2="358.69" stroke="#191919" stroke-width="1.5"/>
+<line x1="211" y1="360.62" x2="221" y2="360.62" stroke="#191919" stroke-width="1.5"/>
+<text class="value-label" x="216" y="352.69" font-size="12" font-weight="600" text-anchor="middle" fill="#191919">6.2</text>
+<path class="bar p95" d="M240 385V260.23Q240 256.23 244 256.23H280Q284 256.23 284 260.23V385Z" fill="#f47230"><title>2 Noisy neighbor, p95: 31 ms (runs 11 to 55 ms)</title></path>
+<line x1="262" y1="338.49" x2="262" y2="155.47" stroke="#ffffff" stroke-width="4"/>
+<line class="whisker" x1="262" y1="338.49" x2="262" y2="155.47" stroke="#191919" stroke-width="1.5"/>
+<line x1="257" y1="155.47" x2="267" y2="155.47" stroke="#191919" stroke-width="1.5"/>
+<line x1="257" y1="338.49" x2="267" y2="338.49" stroke="#191919" stroke-width="1.5"/>
+<text class="value-label" x="262" y="149.47" font-size="12" font-weight="600" text-anchor="middle" fill="#191919">31</text>
+<text x="239" y="405" font-size="13" text-anchor="middle" fill="#191919">2 Noisy neighbor</text>
+<path class="bar median" d="M316 385V364.37Q316 360.37 320 360.37H356Q360 360.37 360 364.37V385Z" fill="#257de0"><title>3 Fix 1: rate limiting, median: 5.9 ms (runs 5.8 to 6.0 ms)</title></path>
+<line x1="338" y1="360.96" x2="338" y2="360.09" stroke="#ffffff" stroke-width="4"/>
+<line class="whisker" x1="338" y1="360.96" x2="338" y2="360.09" stroke="#191919" stroke-width="1.5"/>
+<line x1="333" y1="360.09" x2="343" y2="360.09" stroke="#191919" stroke-width="1.5"/>
+<line x1="333" y1="360.96" x2="343" y2="360.96" stroke="#191919" stroke-width="1.5"/>
+<text class="value-label" x="338" y="354.09" font-size="12" font-weight="600" text-anchor="middle" fill="#191919">5.9</text>
+<path class="bar p95" d="M362 385V284.71Q362 280.71 366 280.71H402Q406 280.71 406 284.71V385Z" fill="#f47230"><title>3 Fix 1: rate limiting, p95: 25 ms (runs 12 to 25 ms)</title></path>
+<line x1="384" y1="333.76" x2="384" y2="280.16" stroke="#ffffff" stroke-width="4"/>
+<line class="whisker" x1="384" y1="333.76" x2="384" y2="280.16" stroke="#191919" stroke-width="1.5"/>
+<line x1="379" y1="280.16" x2="389" y2="280.16" stroke="#191919" stroke-width="1.5"/>
+<line x1="379" y1="333.76" x2="389" y2="333.76" stroke="#191919" stroke-width="1.5"/>
+<text class="value-label" x="384" y="274.16" font-size="12" font-weight="600" text-anchor="middle" fill="#191919">25</text>
+<text x="361" y="405" font-size="13" text-anchor="middle" fill="#191919">3 Fix 1:</text>
+<text x="361" y="421" font-size="13" text-anchor="middle" fill="#191919">rate limiting</text>
+<path class="bar median" d="M438 385V365.76Q438 361.76 442 361.76H478Q482 361.76 482 365.76V385Z" fill="#257de0"><title>4 Fix 2: dedicated, median: 5.6 ms (runs 5.5 to 5.9 ms)</title></path>
+<line x1="460" y1="361.99" x2="460" y2="360.37" stroke="#ffffff" stroke-width="4"/>
+<line class="whisker" x1="460" y1="361.99" x2="460" y2="360.37" stroke="#191919" stroke-width="1.5"/>
+<line x1="455" y1="360.37" x2="465" y2="360.37" stroke="#191919" stroke-width="1.5"/>
+<line x1="455" y1="361.99" x2="465" y2="361.99" stroke="#191919" stroke-width="1.5"/>
+<text class="value-label" x="460" y="354.37" font-size="12" font-weight="600" text-anchor="middle" fill="#191919">5.6</text>
+<path class="bar p95" d="M484 385V341.45Q484 337.45 488 337.45H524Q528 337.45 528 341.45V385Z" fill="#f47230"><title>4 Fix 2: dedicated, p95: 11 ms (runs 11 to 12 ms)</title></path>
+<line x1="506" y1="340.96" x2="506" y2="336.31" stroke="#ffffff" stroke-width="4"/>
+<line class="whisker" x1="506" y1="340.96" x2="506" y2="336.31" stroke="#191919" stroke-width="1.5"/>
+<line x1="501" y1="336.31" x2="511" y2="336.31" stroke="#191919" stroke-width="1.5"/>
+<line x1="501" y1="340.96" x2="511" y2="340.96" stroke="#191919" stroke-width="1.5"/>
+<text class="value-label" x="506" y="330.31" font-size="12" font-weight="600" text-anchor="middle" fill="#191919">11</text>
+<text x="483" y="405" font-size="13" text-anchor="middle" fill="#191919">4 Fix 2:</text>
+<text x="483" y="421" font-size="13" text-anchor="middle" fill="#191919">dedicated</text>
+</svg>

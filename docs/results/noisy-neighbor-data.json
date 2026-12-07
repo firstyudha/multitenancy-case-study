@@ -1,0 +1,1564 @@
+{
+  "invocation": {
+    "schemaVersion": 1,
+    "runId": "2026-12-07T13-01-48Z",
+    "pilot": false,
+    "startedAt": "2026-12-07T13:01:48.060Z",
+    "finishedAt": "2026-12-07T14:08:54.546Z",
+    "config": {
+      "victim": {
+        "slug": "smp-harapan",
+        "arrivalPerSecond": 10,
+        "preAllocatedVUs": 20,
+        "maxVUs": 300
+      },
+      "noisy": {
+        "slug": "sma-bintang",
+        "arrivalPerMinute": 35,
+        "preAllocatedVUs": 10,
+        "maxVUs": 100
+      },
+      "warmupSeconds": 90,
+      "measureSeconds": 180,
+      "requestTimeoutSeconds": 60,
+      "gracefulStopSeconds": 65,
+      "rounds": 3,
+      "limits": {
+        "victimPerMinute": 1200,
+        "noisyPerMinute": 17
+      },
+      "promotionSlot": "slot-2",
+      "probe": {
+        "discarded": 3,
+        "measured": 10
+      },
+      "sampleIntervalSeconds": 5,
+      "settleTimeoutSeconds": 600,
+      "promotionTimeoutSeconds": 900,
+      "calibration": {
+        "probeMedianMs": 1368.8868,
+        "runId": "2026-12-05T12-02-04Z",
+        "targetUtilization": 0.8,
+        "note": "shared-db probe of the pilot. Slot-2 probe 1614 ms (shared-db 1409 ms) before and 1325 ms (shared-db 1369 ms) after seeded ids followed generation order: promotion copies rows in id order."
+      },
+      "api": {
+        "statementTimeoutMs": 15000,
+        "tenantCacheTtlMs": 30000,
+        "poolMax": 10
+      },
+      "methodChanges": [
+        {
+          "date": "2026-12-07",
+          "change": "CPU throttling (cgroup `cpu.stat`) is now recorded for shared-db, slot-2 and api-loadtest at the start and the end of every measured window; no load parameter changed",
+          "reason": "full run 2026-12-07T10-40-05Z showed a weak, inconsistent victim slowdown in scenarios 2 and 3, and throttling was the leading unmeasured explanation; that run's report is published at `docs/assets/runs/2026-12-07T10-40-05Z/`"
+        }
+      ]
+    },
+    "environment": {
+      "host": {
+        "cpuModel": "AMD Ryzen 5 7520U with Radeon Graphics",
+        "logicalCores": 8,
+        "memoryBytes": 16407719936,
+        "os": "Windows_NT win32 x64"
+      },
+      "docker": {
+        "serverVersion": "29.10.1",
+        "operatingSystem": "Docker Desktop",
+        "kernelVersion": "6.6.87.2-microsoft-standard-WSL2",
+        "cpus": 8,
+        "memoryBytes": 7944241152
+      },
+      "containers": {
+        "api-loadtest": {
+          "image": "school-saas-loadtest-api-loadtest",
+          "cpus": 2,
+          "memoryBytes": 536870912
+        },
+        "dedicated-slot-2": {
+          "image": "postgres:18.7-alpine",
+          "cpus": 1,
+          "memoryBytes": 536870912
+        },
+        "catalog-db": {
+          "image": "postgres:18.7-alpine",
+          "cpus": 1,
+          "memoryBytes": 536870912
+        },
+        "shared-db": {
+          "image": "postgres:18.7-alpine",
+          "cpus": 1,
+          "memoryBytes": 536870912
+        },
+        "dedicated-slot-1": {
+          "image": "postgres:18.7-alpine",
+          "cpus": 1,
+          "memoryBytes": 536870912
+        },
+        "k6": {
+          "image": "school-saas-loadtest-k6",
+          "cpus": 1,
+          "memoryBytes": 536870912
+        }
+      },
+      "versions": {
+        "bun": "1.4.5",
+        "k6": "2.4.0",
+        "postgres": "18.7"
+      },
+      "git": {
+        "commit": "3e6b3b49f6b9617c00c73de5b013456d32d3bcda",
+        "dirty": false
+      },
+      "builders": [
+        "buildx_buildkit_default"
+      ]
+    },
+    "rounds": [
+      {
+        "round": 1,
+        "probes": [
+          {
+            "on": "shared",
+            "medianMs": 1358.6520999999993,
+            "p95Ms": 1583.148690000001,
+            "samplesMs": [
+              1199.2230999999883,
+              1401.9663,
+              1143.753199999992,
+              1316.0035999999964,
+              1175.6178999999975,
+              1455.8850999999995,
+              1469.0985999999975,
+              1401.3006000000023,
+              1676.462400000004,
+              1217.254700000005
+            ]
+          },
+          {
+            "on": "slot-2",
+            "medianMs": 1303.809899999993,
+            "p95Ms": 1459.5380899999989,
+            "samplesMs": [
+              1305.6012999999803,
+              1323.27789999987,
+              1305.2346000000834,
+              1276.0693999999203,
+              1381.5537000000477,
+              1523.343499999959,
+              1228.7976999999955,
+              1302.3851999999024,
+              1179.471300000092,
+              1278.3940000000875
+            ]
+          }
+        ],
+        "promotion": {
+          "readOnlySeconds": 42.24431790000003
+        },
+        "settles": [
+          {
+            "service": "shared-db",
+            "waitedSeconds": 5.514
+          },
+          {
+            "service": "dedicated-slot-2",
+            "waitedSeconds": 5.346
+          },
+          {
+            "service": "shared-db",
+            "waitedSeconds": 8.046
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "probes": [
+          {
+            "on": "shared",
+            "medianMs": 1287.888649999979,
+            "p95Ms": 1426.367339999997,
+            "samplesMs": [
+              1295.2552000000142,
+              1374.994699999923,
+              1321.5774999998976,
+              1468.3995000000577,
+              1280.5220999999437,
+              1227.8057999999728,
+              1299.9168999998365,
+              1075.0997999999672,
+              1213.8264999999665,
+              1108.4305000000168
+            ]
+          },
+          {
+            "on": "slot-2",
+            "medianMs": 1246.432549999794,
+            "p95Ms": 1545.2937650000208,
+            "samplesMs": [
+              1243.7354999999516,
+              1610.4196999999695,
+              1249.1295999996364,
+              1221.8045000000857,
+              1304.5655999998562,
+              1219.5071000000462,
+              1274.1814000001177,
+              1196.180299999658,
+              1213.185099999886,
+              1465.6954000000842
+            ]
+          }
+        ],
+        "promotion": {
+          "readOnlySeconds": 40.251319900000006
+        },
+        "settles": [
+          {
+            "service": "shared-db",
+            "waitedSeconds": 5.645
+          },
+          {
+            "service": "dedicated-slot-2",
+            "waitedSeconds": 5.226
+          },
+          {
+            "service": "shared-db",
+            "waitedSeconds": 5.468
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "probes": [
+          {
+            "on": "shared",
+            "medianMs": 1291.8750000002328,
+            "p95Ms": 1420.862605000357,
+            "samplesMs": [
+              1284.475200000219,
+              1398.5760000003502,
+              1201.7089999997988,
+              1299.2748000002466,
+              1199.0448000002652,
+              1376.6400999999605,
+              1264.9343000003137,
+              1351.6779000000097,
+              1439.0971000003628,
+              1151.2488000001758
+            ]
+          },
+          {
+            "on": "slot-2",
+            "medianMs": 1297.281949999975,
+            "p95Ms": 1418.068825000245,
+            "samplesMs": [
+              1311.651399999857,
+              1306.9923999998719,
+              1382.259700000286,
+              1134.5348999998532,
+              1264.716800000053,
+              1173.0888000000268,
+              1447.3672000002116,
+              1316.4613999999128,
+              1287.5715000000782,
+              1222.2450000001118
+            ]
+          }
+        ],
+        "promotion": {
+          "readOnlySeconds": 40.225789699999616
+        },
+        "settles": [
+          {
+            "service": "shared-db",
+            "waitedSeconds": 5.359
+          },
+          {
+            "service": "dedicated-slot-2",
+            "waitedSeconds": 7.708
+          },
+          {
+            "service": "shared-db",
+            "waitedSeconds": 5.361
+          }
+        ]
+      }
+    ]
+  },
+  "runs": [
+    {
+      "schemaVersion": 1,
+      "runId": "2026-12-07T13-01-48Z",
+      "pilot": false,
+      "round": 1,
+      "scenario": {
+        "id": 1,
+        "name": "Baseline",
+        "rateLimitEnabled": false,
+        "noisyOn": null,
+        "limits": null
+      },
+      "startedAt": "2026-12-07T13:03:51.257Z",
+      "finishedAt": "2026-12-07T13:08:28.191Z",
+      "victim": {
+        "requests": 1801,
+        "perSecond": 10.005555555555556,
+        "medianMs": 6.343017,
+        "p95Ms": 12.260844,
+        "ok": 1,
+        "rateLimited": 0,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "noisy": null,
+      "resources": {
+        "samples": 37,
+        "cpu": {
+          "k6": {
+            "meanPercent": 3.540833333333333,
+            "maxPercent": 5.97
+          },
+          "api-loadtest": {
+            "meanPercent": 7.5078378378378385,
+            "maxPercent": 17.05
+          },
+          "dedicated-slot-2": {
+            "meanPercent": 9.279729729729727,
+            "maxPercent": 20.22
+          },
+          "catalog-db": {
+            "meanPercent": 5.74945945945946,
+            "maxPercent": 13.78
+          },
+          "shared-db": {
+            "meanPercent": 10.775135135135137,
+            "maxPercent": 23.68
+          },
+          "dedicated-slot-1": {
+            "meanPercent": 6.406216216216217,
+            "maxPercent": 20.89
+          }
+        },
+        "db": {
+          "shared-db": {
+            "activeMean": 0,
+            "activeMax": 0,
+            "autovacuumSeen": false
+          },
+          "dedicated-slot-2": {
+            "activeMean": 0,
+            "activeMax": 0,
+            "autovacuumSeen": false
+          }
+        }
+      },
+      "throttling": {
+        "services": {
+          "shared-db": {
+            "periods": 1801,
+            "throttledPeriods": 17,
+            "throttledSeconds": 0.468386,
+            "elapsedSeconds": 180.177,
+            "periodMs": 100,
+            "cpuLimit": 1
+          },
+          "dedicated-slot-2": {
+            "periods": 594,
+            "throttledPeriods": 20,
+            "throttledSeconds": 0.409545,
+            "elapsedSeconds": 180.017,
+            "periodMs": 100,
+            "cpuLimit": 1
+          },
+          "api-loadtest": {
+            "periods": 1797,
+            "throttledPeriods": 0,
+            "throttledSeconds": 0,
+            "elapsedSeconds": 180.144,
+            "periodMs": 100,
+            "cpuLimit": 2
+          }
+        },
+        "missing": {}
+      },
+      "warnings": []
+    },
+    {
+      "schemaVersion": 1,
+      "runId": "2026-12-07T13-01-48Z",
+      "pilot": false,
+      "round": 1,
+      "scenario": {
+        "id": 2,
+        "name": "Noisy neighbor",
+        "rateLimitEnabled": false,
+        "noisyOn": "shared",
+        "limits": null
+      },
+      "startedAt": "2026-12-07T13:08:39.382Z",
+      "finishedAt": "2026-12-07T13:13:18.458Z",
+      "victim": {
+        "requests": 1801,
+        "perSecond": 10.005555555555556,
+        "medianMs": 6.607317,
+        "p95Ms": 58.564285,
+        "ok": 1,
+        "rateLimited": 0,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "noisy": {
+        "requests": 106,
+        "perSecond": 0.5888888888888889,
+        "medianMs": 1022.5372255,
+        "p95Ms": 1696.92991825,
+        "ok": 1,
+        "rateLimited": 0,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "resources": {
+        "samples": 37,
+        "cpu": {
+          "k6": {
+            "meanPercent": 3.9197222222222217,
+            "maxPercent": 6.3
+          },
+          "api-loadtest": {
+            "meanPercent": 10.623513513513512,
+            "maxPercent": 27.71
+          },
+          "dedicated-slot-2": {
+            "meanPercent": 4.27054054054054,
+            "maxPercent": 12.86
+          },
+          "catalog-db": {
+            "meanPercent": 5.734864864864864,
+            "maxPercent": 16.88
+          },
+          "shared-db": {
+            "meanPercent": 67.31486486486487,
+            "maxPercent": 105.36
+          },
+          "dedicated-slot-1": {
+            "meanPercent": 5.657837837837837,
+            "maxPercent": 13.52
+          }
+        },
+        "db": {
+          "shared-db": {
+            "activeMean": 0.7297297297297297,
+            "activeMax": 2,
+            "autovacuumSeen": false
+          },
+          "dedicated-slot-2": {
+            "activeMean": 0,
+            "activeMax": 0,
+            "autovacuumSeen": false
+          }
+        }
+      },
+      "throttling": {
+        "services": {
+          "shared-db": {
+            "periods": 1798,
+            "throttledPeriods": 861,
+            "throttledSeconds": 34.401163,
+            "elapsedSeconds": 179.811,
+            "periodMs": 100,
+            "cpuLimit": 1
+          },
+          "dedicated-slot-2": {
+            "periods": 529,
+            "throttledPeriods": 14,
+            "throttledSeconds": 0.600723,
+            "elapsedSeconds": 179.881,
+            "periodMs": 100,
+            "cpuLimit": 1
+          },
+          "api-loadtest": {
+            "periods": 1799,
+            "throttledPeriods": 0,
+            "throttledSeconds": 0,
+            "elapsedSeconds": 179.937,
+            "periodMs": 100,
+            "cpuLimit": 2
+          }
+        },
+        "missing": {}
+      },
+      "warnings": []
+    },
+    {
+      "schemaVersion": 1,
+      "runId": "2026-12-07T13-01-48Z",
+      "pilot": false,
+      "round": 1,
+      "scenario": {
+        "id": 3,
+        "name": "Fix 1: rate limiting",
+        "rateLimitEnabled": true,
+        "noisyOn": "shared",
+        "limits": {
+          "victimPerMinute": 1200,
+          "noisyPerMinute": 17
+        }
+      },
+      "startedAt": "2026-12-07T13:13:29.231Z",
+      "finishedAt": "2026-12-07T13:18:05.581Z",
+      "victim": {
+        "requests": 1801,
+        "perSecond": 10.005555555555556,
+        "medianMs": 6.594361,
+        "p95Ms": 19.809021,
+        "ok": 1,
+        "rateLimited": 0,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "noisy": {
+        "requests": 106,
+        "perSecond": 0.5888888888888889,
+        "medianMs": 1127.949072,
+        "p95Ms": 1520.7775729999998,
+        "ok": 0.4811320754716981,
+        "rateLimited": 0.5188679245283019,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "resources": {
+        "samples": 37,
+        "cpu": {
+          "k6": {
+            "meanPercent": 3.8619444444444446,
+            "maxPercent": 11.08
+          },
+          "api-loadtest": {
+            "meanPercent": 9.096756756756758,
+            "maxPercent": 37.63
+          },
+          "dedicated-slot-2": {
+            "meanPercent": 7.758108108108108,
+            "maxPercent": 47.37
+          },
+          "catalog-db": {
+            "meanPercent": 6.315675675675678,
+            "maxPercent": 15.35
+          },
+          "shared-db": {
+            "meanPercent": 45.00567567567566,
+            "maxPercent": 99.74
+          },
+          "dedicated-slot-1": {
+            "meanPercent": 5.198648648648649,
+            "maxPercent": 14.56
+          }
+        },
+        "db": {
+          "shared-db": {
+            "activeMean": 0.2972972972972973,
+            "activeMax": 1,
+            "autovacuumSeen": false
+          },
+          "dedicated-slot-2": {
+            "activeMean": 0,
+            "activeMax": 0,
+            "autovacuumSeen": false
+          }
+        }
+      },
+      "throttling": {
+        "services": {
+          "shared-db": {
+            "periods": 1791,
+            "throttledPeriods": 483,
+            "throttledSeconds": 26.045099,
+            "elapsedSeconds": 179.44,
+            "periodMs": 100,
+            "cpuLimit": 1
+          },
+          "dedicated-slot-2": {
+            "periods": 521,
+            "throttledPeriods": 14,
+            "throttledSeconds": 0.366874,
+            "elapsedSeconds": 179.524,
+            "periodMs": 100,
+            "cpuLimit": 1
+          },
+          "api-loadtest": {
+            "periods": 1793,
+            "throttledPeriods": 0,
+            "throttledSeconds": 0,
+            "elapsedSeconds": 179.477,
+            "periodMs": 100,
+            "cpuLimit": 2
+          }
+        },
+        "missing": {}
+      },
+      "warnings": []
+    },
+    {
+      "schemaVersion": 1,
+      "runId": "2026-12-07T13-01-48Z",
+      "pilot": false,
+      "round": 1,
+      "scenario": {
+        "id": 4,
+        "name": "Fix 2: dedicated",
+        "rateLimitEnabled": false,
+        "noisyOn": "slot-2",
+        "limits": null
+      },
+      "startedAt": "2026-12-07T13:19:45.422Z",
+      "finishedAt": "2026-12-07T13:24:21.040Z",
+      "victim": {
+        "requests": 1801,
+        "perSecond": 10.005555555555556,
+        "medianMs": 5.793666,
+        "p95Ms": 12.368804,
+        "ok": 1,
+        "rateLimited": 0,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "noisy": {
+        "requests": 106,
+        "perSecond": 0.5888888888888889,
+        "medianMs": 1324.832899,
+        "p95Ms": 1649.45963125,
+        "ok": 1,
+        "rateLimited": 0,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "resources": {
+        "samples": 36,
+        "cpu": {
+          "k6": {
+            "meanPercent": 3.6863888888888883,
+            "maxPercent": 5.8
+          },
+          "api-loadtest": {
+            "meanPercent": 9.048333333333336,
+            "maxPercent": 15.95
+          },
+          "dedicated-slot-2": {
+            "meanPercent": 86.39166666666667,
+            "maxPercent": 106.88
+          },
+          "catalog-db": {
+            "meanPercent": 4.690555555555555,
+            "maxPercent": 10.89
+          },
+          "shared-db": {
+            "meanPercent": 7.9255555555555555,
+            "maxPercent": 21
+          },
+          "dedicated-slot-1": {
+            "meanPercent": 5.406944444444445,
+            "maxPercent": 12.08
+          }
+        },
+        "db": {
+          "shared-db": {
+            "activeMean": 0,
+            "activeMax": 0,
+            "autovacuumSeen": false
+          },
+          "dedicated-slot-2": {
+            "activeMean": 0.8055555555555556,
+            "activeMax": 2,
+            "autovacuumSeen": false
+          }
+        }
+      },
+      "throttling": {
+        "services": {
+          "shared-db": {
+            "periods": 1798,
+            "throttledPeriods": 11,
+            "throttledSeconds": 0.3436,
+            "elapsedSeconds": 179.758,
+            "periodMs": 100,
+            "cpuLimit": 1
+          },
+          "dedicated-slot-2": {
+            "periods": 1712,
+            "throttledPeriods": 1374,
+            "throttledSeconds": 199.528118,
+            "elapsedSeconds": 179.399,
+            "periodMs": 100,
+            "cpuLimit": 1
+          },
+          "api-loadtest": {
+            "periods": 1799,
+            "throttledPeriods": 0,
+            "throttledSeconds": 0,
+            "elapsedSeconds": 179.816,
+            "periodMs": 100,
+            "cpuLimit": 2
+          }
+        },
+        "missing": {}
+      },
+      "warnings": []
+    },
+    {
+      "schemaVersion": 1,
+      "runId": "2026-12-07T13-01-48Z",
+      "pilot": false,
+      "round": 2,
+      "scenario": {
+        "id": 1,
+        "name": "Baseline",
+        "rateLimitEnabled": false,
+        "noisyOn": null,
+        "limits": null
+      },
+      "startedAt": "2026-12-07T13:26:17.867Z",
+      "finishedAt": "2026-12-07T13:30:53.553Z",
+      "victim": {
+        "requests": 1801,
+        "perSecond": 10.005555555555556,
+        "medianMs": 5.757361,
+        "p95Ms": 10.393578,
+        "ok": 1,
+        "rateLimited": 0,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "noisy": null,
+      "resources": {
+        "samples": 37,
+        "cpu": {
+          "k6": {
+            "meanPercent": 3.458611111111111,
+            "maxPercent": 6.1
+          },
+          "api-loadtest": {
+            "meanPercent": 7.845135135135136,
+            "maxPercent": 27.86
+          },
+          "shared-db": {
+            "meanPercent": 9.807297297297298,
+            "maxPercent": 22.58
+          },
+          "catalog-db": {
+            "meanPercent": 6.329999999999999,
+            "maxPercent": 14.62
+          },
+          "dedicated-slot-2": {
+            "meanPercent": 6.248378378378378,
+            "maxPercent": 22.72
+          },
+          "dedicated-slot-1": {
+            "meanPercent": 5.58081081081081,
+            "maxPercent": 16.7
+          }
+        },
+        "db": {
+          "shared-db": {
+            "activeMean": 0.05405405405405406,
+            "activeMax": 1,
+            "autovacuumSeen": false
+          },
+          "dedicated-slot-2": {
+            "activeMean": 0,
+            "activeMax": 0,
+            "autovacuumSeen": false
+          }
+        }
+      },
+      "throttling": {
+        "services": {
+          "shared-db": {
+            "periods": 1800,
+            "throttledPeriods": 19,
+            "throttledSeconds": 1.067376,
+            "elapsedSeconds": 180.03,
+            "periodMs": 100,
+            "cpuLimit": 1
+          },
+          "dedicated-slot-2": {
+            "periods": 623,
+            "throttledPeriods": 13,
+            "throttledSeconds": 0.387761,
+            "elapsedSeconds": 180.11,
+            "periodMs": 100,
+            "cpuLimit": 1
+          },
+          "api-loadtest": {
+            "periods": 1798,
+            "throttledPeriods": 0,
+            "throttledSeconds": 0,
+            "elapsedSeconds": 180.066,
+            "periodMs": 100,
+            "cpuLimit": 2
+          }
+        },
+        "missing": {}
+      },
+      "warnings": []
+    },
+    {
+      "schemaVersion": 1,
+      "runId": "2026-12-07T13-01-48Z",
+      "pilot": false,
+      "round": 2,
+      "scenario": {
+        "id": 2,
+        "name": "Noisy neighbor",
+        "rateLimitEnabled": false,
+        "noisyOn": "shared",
+        "limits": null
+      },
+      "startedAt": "2026-12-07T13:31:05.824Z",
+      "finishedAt": "2026-12-07T13:35:41.044Z",
+      "victim": {
+        "requests": 1801,
+        "perSecond": 10.005555555555556,
+        "medianMs": 6.613659,
+        "p95Ms": 26.750297,
+        "ok": 1,
+        "rateLimited": 0,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "noisy": {
+        "requests": 106,
+        "perSecond": 0.5888888888888889,
+        "medianMs": 1021.8114,
+        "p95Ms": 1464.0890385,
+        "ok": 1,
+        "rateLimited": 0,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "resources": {
+        "samples": 36,
+        "cpu": {
+          "k6": {
+            "meanPercent": 3.673333333333334,
+            "maxPercent": 5.49
+          },
+          "api-loadtest": {
+            "meanPercent": 9.009166666666665,
+            "maxPercent": 18.71
+          },
+          "shared-db": {
+            "meanPercent": 70.20472222222223,
+            "maxPercent": 98.91
+          },
+          "catalog-db": {
+            "meanPercent": 5.405555555555555,
+            "maxPercent": 21.77
+          },
+          "dedicated-slot-2": {
+            "meanPercent": 6.735277777777778,
+            "maxPercent": 22.86
+          },
+          "dedicated-slot-1": {
+            "meanPercent": 4.977777777777778,
+            "maxPercent": 10.69
+          }
+        },
+        "db": {
+          "shared-db": {
+            "activeMean": 0.75,
+            "activeMax": 2,
+            "autovacuumSeen": false
+          },
+          "dedicated-slot-2": {
+            "activeMean": 0,
+            "activeMax": 0,
+            "autovacuumSeen": false
+          }
+        }
+      },
+      "throttling": {
+        "services": {
+          "shared-db": {
+            "periods": 1796,
+            "throttledPeriods": 923,
+            "throttledSeconds": 31.419568,
+            "elapsedSeconds": 179.582,
+            "periodMs": 100,
+            "cpuLimit": 1
+          },
+          "dedicated-slot-2": {
+            "periods": 521,
+            "throttledPeriods": 9,
+            "throttledSeconds": 0.215955,
+            "elapsedSeconds": 179.601,
+            "periodMs": 100,
+            "cpuLimit": 1
+          },
+          "api-loadtest": {
+            "periods": 1794,
+            "throttledPeriods": 0,
+            "throttledSeconds": 0,
+            "elapsedSeconds": 179.605,
+            "periodMs": 100,
+            "cpuLimit": 2
+          }
+        },
+        "missing": {}
+      },
+      "warnings": []
+    },
+    {
+      "schemaVersion": 1,
+      "runId": "2026-12-07T13-01-48Z",
+      "pilot": false,
+      "round": 2,
+      "scenario": {
+        "id": 3,
+        "name": "Fix 1: rate limiting",
+        "rateLimitEnabled": true,
+        "noisyOn": "shared",
+        "limits": {
+          "victimPerMinute": 1200,
+          "noisyPerMinute": 17
+        }
+      },
+      "startedAt": "2026-12-07T13:35:50.074Z",
+      "finishedAt": "2026-12-07T13:40:25.506Z",
+      "victim": {
+        "requests": 1801,
+        "perSecond": 10.005555555555556,
+        "medianMs": 6.238599,
+        "p95Ms": 18.228446,
+        "ok": 1,
+        "rateLimited": 0,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "noisy": {
+        "requests": 106,
+        "perSecond": 0.5888888888888889,
+        "medianMs": 1028.25516,
+        "p95Ms": 1508.4624925,
+        "ok": 0.4811320754716981,
+        "rateLimited": 0.5188679245283019,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "resources": {
+        "samples": 36,
+        "cpu": {
+          "k6": {
+            "meanPercent": 3.950833333333333,
+            "maxPercent": 6.48
+          },
+          "api-loadtest": {
+            "meanPercent": 8.341944444444444,
+            "maxPercent": 14.56
+          },
+          "shared-db": {
+            "meanPercent": 36.050000000000004,
+            "maxPercent": 101.47
+          },
+          "catalog-db": {
+            "meanPercent": 5.23861111111111,
+            "maxPercent": 11.38
+          },
+          "dedicated-slot-2": {
+            "meanPercent": 5.1302777777777795,
+            "maxPercent": 10.78
+          },
+          "dedicated-slot-1": {
+            "meanPercent": 5.792222222222223,
+            "maxPercent": 10.81
+          }
+        },
+        "db": {
+          "shared-db": {
+            "activeMean": 0.3055555555555556,
+            "activeMax": 1,
+            "autovacuumSeen": false
+          },
+          "dedicated-slot-2": {
+            "activeMean": 0,
+            "activeMax": 0,
+            "autovacuumSeen": false
+          }
+        }
+      },
+      "throttling": {
+        "services": {
+          "shared-db": {
+            "periods": 1795,
+            "throttledPeriods": 491,
+            "throttledSeconds": 29.451047,
+            "elapsedSeconds": 179.67,
+            "periodMs": 100,
+            "cpuLimit": 1
+          },
+          "dedicated-slot-2": {
+            "periods": 524,
+            "throttledPeriods": 12,
+            "throttledSeconds": 0.410379,
+            "elapsedSeconds": 179.767,
+            "periodMs": 100,
+            "cpuLimit": 1
+          },
+          "api-loadtest": {
+            "periods": 1797,
+            "throttledPeriods": 0,
+            "throttledSeconds": 0,
+            "elapsedSeconds": 179.784,
+            "periodMs": 100,
+            "cpuLimit": 2
+          }
+        },
+        "missing": {}
+      },
+      "warnings": []
+    },
+    {
+      "schemaVersion": 1,
+      "runId": "2026-12-07T13-01-48Z",
+      "pilot": false,
+      "round": 2,
+      "scenario": {
+        "id": 4,
+        "name": "Fix 2: dedicated",
+        "rateLimitEnabled": false,
+        "noisyOn": "slot-2",
+        "limits": null
+      },
+      "startedAt": "2026-12-07T13:42:01.361Z",
+      "finishedAt": "2026-12-07T13:46:37.606Z",
+      "victim": {
+        "requests": 1801,
+        "perSecond": 10.005555555555556,
+        "medianMs": 6.265305,
+        "p95Ms": 14.038517,
+        "ok": 1,
+        "rateLimited": 0,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "noisy": {
+        "requests": 105,
+        "perSecond": 0.5833333333333334,
+        "medianMs": 1380.63067,
+        "p95Ms": 3574.2631381999986,
+        "ok": 1,
+        "rateLimited": 0,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "resources": {
+        "samples": 37,
+        "cpu": {
+          "k6": {
+            "meanPercent": 3.9849999999999985,
+            "maxPercent": 7.1
+          },
+          "api-loadtest": {
+            "meanPercent": 9.972162162162164,
+            "maxPercent": 21.25
+          },
+          "shared-db": {
+            "meanPercent": 12.598648648648648,
+            "maxPercent": 25.74
+          },
+          "catalog-db": {
+            "meanPercent": 4.655405405405404,
+            "maxPercent": 13.16
+          },
+          "dedicated-slot-2": {
+            "meanPercent": 90.83567567567566,
+            "maxPercent": 106.14
+          },
+          "dedicated-slot-1": {
+            "meanPercent": 4.755405405405405,
+            "maxPercent": 11.13
+          }
+        },
+        "db": {
+          "shared-db": {
+            "activeMean": 0.02702702702702703,
+            "activeMax": 1,
+            "autovacuumSeen": false
+          },
+          "dedicated-slot-2": {
+            "activeMean": 0.8918918918918919,
+            "activeMax": 3,
+            "autovacuumSeen": false
+          }
+        }
+      },
+      "throttling": {
+        "services": {
+          "shared-db": {
+            "periods": 1799,
+            "throttledPeriods": 15,
+            "throttledSeconds": 0.333726,
+            "elapsedSeconds": 180.18,
+            "periodMs": 100,
+            "cpuLimit": 1
+          },
+          "dedicated-slot-2": {
+            "periods": 1759,
+            "throttledPeriods": 1420,
+            "throttledSeconds": 226.381769,
+            "elapsedSeconds": 179.402,
+            "periodMs": 100,
+            "cpuLimit": 1
+          },
+          "api-loadtest": {
+            "periods": 1800,
+            "throttledPeriods": 0,
+            "throttledSeconds": 0,
+            "elapsedSeconds": 180.107,
+            "periodMs": 100,
+            "cpuLimit": 2
+          }
+        },
+        "missing": {}
+      },
+      "warnings": []
+    },
+    {
+      "schemaVersion": 1,
+      "runId": "2026-12-07T13-01-48Z",
+      "pilot": false,
+      "round": 3,
+      "scenario": {
+        "id": 1,
+        "name": "Baseline",
+        "rateLimitEnabled": false,
+        "noisyOn": null,
+        "limits": null
+      },
+      "startedAt": "2026-12-07T13:48:34.288Z",
+      "finishedAt": "2026-12-07T13:53:08.583Z",
+      "victim": {
+        "requests": 1801,
+        "perSecond": 10.005555555555556,
+        "medianMs": 5.688503,
+        "p95Ms": 9.672325,
+        "ok": 1,
+        "rateLimited": 0,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "noisy": null,
+      "resources": {
+        "samples": 36,
+        "cpu": {
+          "k6": {
+            "meanPercent": 3.63638888888889,
+            "maxPercent": 5.7
+          },
+          "api-loadtest": {
+            "meanPercent": 6.974444444444442,
+            "maxPercent": 16.72
+          },
+          "catalog-db": {
+            "meanPercent": 5.306666666666667,
+            "maxPercent": 13.17
+          },
+          "shared-db": {
+            "meanPercent": 9.679722222222221,
+            "maxPercent": 29.49
+          },
+          "dedicated-slot-1": {
+            "meanPercent": 5.206944444444445,
+            "maxPercent": 12.33
+          },
+          "dedicated-slot-2": {
+            "meanPercent": 6.438055555555554,
+            "maxPercent": 24.34
+          }
+        },
+        "db": {
+          "shared-db": {
+            "activeMean": 0,
+            "activeMax": 0,
+            "autovacuumSeen": false
+          },
+          "dedicated-slot-2": {
+            "activeMean": 0,
+            "activeMax": 0,
+            "autovacuumSeen": false
+          }
+        }
+      },
+      "throttling": {
+        "services": {
+          "shared-db": {
+            "periods": 1797,
+            "throttledPeriods": 14,
+            "throttledSeconds": 0.357684,
+            "elapsedSeconds": 179.768,
+            "periodMs": 100,
+            "cpuLimit": 1
+          },
+          "dedicated-slot-2": {
+            "periods": 609,
+            "throttledPeriods": 6,
+            "throttledSeconds": 0.255537,
+            "elapsedSeconds": 179.718,
+            "periodMs": 100,
+            "cpuLimit": 1
+          },
+          "api-loadtest": {
+            "periods": 1795,
+            "throttledPeriods": 0,
+            "throttledSeconds": 0,
+            "elapsedSeconds": 179.739,
+            "periodMs": 100,
+            "cpuLimit": 2
+          }
+        },
+        "missing": {}
+      },
+      "warnings": []
+    },
+    {
+      "schemaVersion": 1,
+      "runId": "2026-12-07T13-01-48Z",
+      "pilot": false,
+      "round": 3,
+      "scenario": {
+        "id": 2,
+        "name": "Noisy neighbor",
+        "rateLimitEnabled": false,
+        "noisyOn": "shared",
+        "limits": null
+      },
+      "startedAt": "2026-12-07T13:53:18.865Z",
+      "finishedAt": "2026-12-07T13:57:53.202Z",
+      "victim": {
+        "requests": 1801,
+        "perSecond": 10.005555555555556,
+        "medianMs": 6.23008,
+        "p95Ms": 54.622256,
+        "ok": 1,
+        "rateLimited": 0,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "noisy": {
+        "requests": 105,
+        "perSecond": 0.5833333333333334,
+        "medianMs": 1011.118158,
+        "p95Ms": 1454.2189328,
+        "ok": 1,
+        "rateLimited": 0,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "resources": {
+        "samples": 36,
+        "cpu": {
+          "k6": {
+            "meanPercent": 4.513055555555555,
+            "maxPercent": 7.13
+          },
+          "api-loadtest": {
+            "meanPercent": 11.370833333333334,
+            "maxPercent": 22.5
+          },
+          "catalog-db": {
+            "meanPercent": 4.770555555555556,
+            "maxPercent": 12.63
+          },
+          "shared-db": {
+            "meanPercent": 72.90666666666665,
+            "maxPercent": 103.87
+          },
+          "dedicated-slot-1": {
+            "meanPercent": 5.881388888888889,
+            "maxPercent": 16.72
+          },
+          "dedicated-slot-2": {
+            "meanPercent": 7.445277777777775,
+            "maxPercent": 19.8
+          }
+        },
+        "db": {
+          "shared-db": {
+            "activeMean": 0.6666666666666666,
+            "activeMax": 2,
+            "autovacuumSeen": false
+          },
+          "dedicated-slot-2": {
+            "activeMean": 0,
+            "activeMax": 0,
+            "autovacuumSeen": false
+          }
+        }
+      },
+      "throttling": {
+        "services": {
+          "shared-db": {
+            "periods": 1790,
+            "throttledPeriods": 887,
+            "throttledSeconds": 42.786471,
+            "elapsedSeconds": 179.083,
+            "periodMs": 100,
+            "cpuLimit": 1
+          },
+          "dedicated-slot-2": {
+            "periods": 543,
+            "throttledPeriods": 11,
+            "throttledSeconds": 0.286948,
+            "elapsedSeconds": 179.651,
+            "periodMs": 100,
+            "cpuLimit": 1
+          },
+          "api-loadtest": {
+            "periods": 1798,
+            "throttledPeriods": 0,
+            "throttledSeconds": 0,
+            "elapsedSeconds": 179.707,
+            "periodMs": 100,
+            "cpuLimit": 2
+          }
+        },
+        "missing": {}
+      },
+      "warnings": []
+    },
+    {
+      "schemaVersion": 1,
+      "runId": "2026-12-07T13-01-48Z",
+      "pilot": false,
+      "round": 3,
+      "scenario": {
+        "id": 3,
+        "name": "Fix 1: rate limiting",
+        "rateLimitEnabled": true,
+        "noisyOn": "shared",
+        "limits": {
+          "victimPerMinute": 1200,
+          "noisyPerMinute": 17
+        }
+      },
+      "startedAt": "2026-12-07T13:58:03.057Z",
+      "finishedAt": "2026-12-07T14:02:38.304Z",
+      "victim": {
+        "requests": 1800,
+        "perSecond": 10,
+        "medianMs": 6.091677,
+        "p95Ms": 36.24440805,
+        "ok": 1,
+        "rateLimited": 0,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "noisy": {
+        "requests": 106,
+        "perSecond": 0.5888888888888889,
+        "medianMs": 1053.438022,
+        "p95Ms": 1441.0904225,
+        "ok": 0.4811320754716981,
+        "rateLimited": 0.5188679245283019,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "resources": {
+        "samples": 37,
+        "cpu": {
+          "k6": {
+            "meanPercent": 3.8275000000000006,
+            "maxPercent": 6.33
+          },
+          "api-loadtest": {
+            "meanPercent": 8.683243243243243,
+            "maxPercent": 17.29
+          },
+          "catalog-db": {
+            "meanPercent": 5.686216216216215,
+            "maxPercent": 13.82
+          },
+          "shared-db": {
+            "meanPercent": 37.19027027027027,
+            "maxPercent": 97.49
+          },
+          "dedicated-slot-1": {
+            "meanPercent": 5.066216216216215,
+            "maxPercent": 13.06
+          },
+          "dedicated-slot-2": {
+            "meanPercent": 9.30972972972973,
+            "maxPercent": 38.6
+          }
+        },
+        "db": {
+          "shared-db": {
+            "activeMean": 0.35135135135135137,
+            "activeMax": 2,
+            "autovacuumSeen": false
+          },
+          "dedicated-slot-2": {
+            "activeMean": 0,
+            "activeMax": 0,
+            "autovacuumSeen": false
+          }
+        }
+      },
+      "throttling": {
+        "services": {
+          "shared-db": {
+            "periods": 1796,
+            "throttledPeriods": 453,
+            "throttledSeconds": 31.823563,
+            "elapsedSeconds": 180.031,
+            "periodMs": 100,
+            "cpuLimit": 1
+          },
+          "dedicated-slot-2": {
+            "periods": 526,
+            "throttledPeriods": 9,
+            "throttledSeconds": 0.477649,
+            "elapsedSeconds": 180.112,
+            "periodMs": 100,
+            "cpuLimit": 1
+          },
+          "api-loadtest": {
+            "periods": 1800,
+            "throttledPeriods": 0,
+            "throttledSeconds": 0,
+            "elapsedSeconds": 180.035,
+            "periodMs": 100,
+            "cpuLimit": 2
+          }
+        },
+        "missing": {}
+      },
+      "warnings": []
+    },
+    {
+      "schemaVersion": 1,
+      "runId": "2026-12-07T13-01-48Z",
+      "pilot": false,
+      "round": 3,
+      "scenario": {
+        "id": 4,
+        "name": "Fix 2: dedicated",
+        "rateLimitEnabled": false,
+        "noisyOn": "slot-2",
+        "limits": null
+      },
+      "startedAt": "2026-12-07T14:04:14.872Z",
+      "finishedAt": "2026-12-07T14:08:51.455Z",
+      "victim": {
+        "requests": 1801,
+        "perSecond": 10.005555555555556,
+        "medianMs": 6.346611,
+        "p95Ms": 15.384463,
+        "ok": 1,
+        "rateLimited": 0,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "noisy": {
+        "requests": 106,
+        "perSecond": 0.5888888888888889,
+        "medianMs": 1401.591336,
+        "p95Ms": 3844.02575475,
+        "ok": 1,
+        "rateLimited": 0,
+        "unavailable": 0,
+        "other": 0,
+        "droppedIterations": 0
+      },
+      "resources": {
+        "samples": 36,
+        "cpu": {
+          "k6": {
+            "meanPercent": 3.5372222222222214,
+            "maxPercent": 6.38
+          },
+          "api-loadtest": {
+            "meanPercent": 10.338055555555558,
+            "maxPercent": 24.42
+          },
+          "catalog-db": {
+            "meanPercent": 5.087500000000002,
+            "maxPercent": 11.96
+          },
+          "shared-db": {
+            "meanPercent": 7.543611111111111,
+            "maxPercent": 15.79
+          },
+          "dedicated-slot-1": {
+            "meanPercent": 5.136111111111111,
+            "maxPercent": 11.08
+          },
+          "dedicated-slot-2": {
+            "meanPercent": 92.26027777777777,
+            "maxPercent": 106.01
+          }
+        },
+        "db": {
+          "shared-db": {
+            "activeMean": 0,
+            "activeMax": 0,
+            "autovacuumSeen": false
+          },
+          "dedicated-slot-2": {
+            "activeMean": 1.0555555555555556,
+            "activeMax": 2,
+            "autovacuumSeen": false
+          }
+        }
+      },
+      "throttling": {
+        "services": {
+          "shared-db": {
+            "periods": 1796,
+            "throttledPeriods": 8,
+            "throttledSeconds": 0.252421,
+            "elapsedSeconds": 179.811,
+            "periodMs": 100,
+            "cpuLimit": 1
+          },
+          "dedicated-slot-2": {
+            "periods": 1741,
+            "throttledPeriods": 1492,
+            "throttledSeconds": 260.330589,
+            "elapsedSeconds": 179.585,
+            "periodMs": 100,
+            "cpuLimit": 1
+          },
+          "api-loadtest": {
+            "periods": 1799,
+            "throttledPeriods": 0,
+            "throttledSeconds": 0,
+            "elapsedSeconds": 179.852,
+            "periodMs": 100,
+            "cpuLimit": 2
+          }
+        },
+        "missing": {}
+      },
+      "warnings": []
+    }
+  ]
+}
